@@ -1,0 +1,15 @@
+<div class="landing-container">
+  <h1>Welcome to Ticket System</h1>
+  <div class="button-container">
+    <button (click)="navigateToLogin('ticket')" class="login-button ticket">
+      Ticket Purchase Login
+    </button>
+    <button (click)="navigateToLogin('vendor')" class="login-button vendor">
+      Vendor Login
+    </button>
+    <button (click)="navigateToLogin('admin')" class="login-button admin">
+      Admin Settings
+    </button>
+  </div>
+</div>
+<app-login-modal></app-login-modal>

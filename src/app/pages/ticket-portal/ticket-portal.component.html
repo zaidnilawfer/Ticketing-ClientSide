@@ -1,0 +1,76 @@
+<div class="portal-container">
+  <div class="left-section">
+    <div class="back-home-button">
+      <button class="back-button" routerLink="/home">
+        <i class="fas fa-arrow-left"></i> Back to Home
+      </button>
+    </div>
+    <div class="view-tickets-button">
+      <button class="secondary-button" (click)="viewPurchasedTickets()">
+        View Your Purchased Tickets
+      </button>
+    </div>
+    <p class="tickets-error" *ngIf="ticketsLoadError">{{ ticketsLoadError }}</p>
+  </div>
+
+  <div class="movie-card">
+    <img [src]="movie.image" [alt]="movie.title">
+    <div class="ticket-availability">
+      <span class="availability-badge">
+        <i class="fas fa-ticket-alt"></i>
+        Available Tickets: {{ availableTickets }}
+      </span>
+    </div>
+    <div class="movie-details">
+      <h2>{{ movie.title }}</h2>
+      <p>Date: {{ movie.date }}</p>
+      <p>Price: ${{ movie.price }}</p>
+      <div class="purchase-form">
+        <div class="input-group">
+          <input type="number" 
+                 [(ngModel)]="ticketCount" 
+                 min="1" 
+                 max="10"
+                 [class.invalid]="ticketCount < 1 || ticketCount > 10">
+          <button (click)="purchaseTickets()" 
+                  [disabled]="!isValidPurchase()">Purchase Tickets</button>
+        </div>
+        <p class="total">Total: ${{ calculateTotal() }}</p>
+        <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Single Modal for Purchased Tickets -->
+<div class="tickets-modal-overlay" *ngIf="showPurchasedTickets">
+  <div class="tickets-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Your Purchased Tickets</h2>
+        <button class="close-button" (click)="closePurchasedTickets()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div *ngIf="ticketsLoadError" class="error-message">
+          {{ ticketsLoadError }}
+        </div>
+        
+        <div class="ticket-list" *ngIf="purchasedTickets.length > 0">
+          <div class="ticket-item" *ngFor="let ticket of purchasedTickets">
+            <h3>{{ ticket.eventName.replace('_', ' ') }}</h3>
+            <div class="ticket-details">
+              <p><strong>Ticket ID:</strong> {{ ticket.ticketUuid }}</p>
+              <p><strong>Price:</strong> ${{ ticket.price }}</p>
+              <p><strong>Vendor:</strong> {{ ticket.vendor.name }}</p>
+              <p><strong>Contact:</strong> {{ ticket.vendor.contactInfo }}</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="no-tickets" *ngIf="purchasedTickets.length === 0">
+          No tickets purchased yet.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,23 @@
+<div class="portal-container">
+  <div class="portal-header">
+    <button class="back-button" routerLink="/">Back to Home</button>
+    <h2>Vendor Portal</h2>
+  </div>
+  
+  <div class="ticket-pool-badge">
+    Tickets Available: <span class="badge">{{ ticketPool }}</span>
+  </div>
+  
+  <div class="card">
+    <div class="image-section">
+      <img src="assets/images/movie-photo.jpg" alt="Event Image">
+    </div>
+    <div class="ticket-section">
+      <div class="ticket-control">
+        <label for="tickets">Number of Tickets:</label>
+        <input type="number" id="tickets" [(ngModel)]="tickets" min="0" [value]="tickets">
+        <button (click)="addTicket()">Add Tickets</button>
+      </div>
+    </div>
+  </div>
+</div>

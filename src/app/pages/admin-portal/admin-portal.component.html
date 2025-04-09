@@ -1,0 +1,41 @@
+<div class="portal-container">
+  <div class="portal-header">
+    <button class="back-button" routerLink="/">Back to Home</button>
+    <h2>Admin Portal</h2>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-content">
+        <h3>Batch Size</h3>
+        <div class="stat-value">{{ stats.batchSize }}</div>
+      </div>
+      <div class="stat-update">
+        <input type="number" [(ngModel)]="updateValues.batchSize" placeholder="New value">
+        <button (click)="updateStat('batchSize')">Update</button>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-content">
+        <h3>Pool Capacity</h3>
+        <div class="stat-value">{{ stats.poolCapacity }}</div>
+      </div>
+      <div class="stat-update">
+        <input type="number" [(ngModel)]="updateValues.poolCapacity" placeholder="New value">
+        <button (click)="updateStat('poolCapacity')">Update</button>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-content">
+        <h3>Thread Pool Size</h3>
+        <div class="stat-value">{{ stats.threadPoolSize }}</div>
+      </div>
+      <div class="stat-update">
+        <input type="number" [(ngModel)]="updateValues.threadPoolSize" placeholder="New value">
+        <button (click)="updateStat('threadPoolSize')">Update</button>
+      </div>
+    </div>
+  </div>
+</div>
