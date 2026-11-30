@@ -1,27 +1,81 @@
-# ClientSideCourseWork
+# Real-Time Event Ticketing System — Client
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 15.2.0.
+![CI](https://github.com/zaidnilawfer/Ticketing-ClientSide/actions/workflows/ci.yml/badge.svg)
+![Angular](https://img.shields.io/badge/Angular-15-DD0031)
+![TypeScript](https://img.shields.io/badge/TypeScript-4.9-3178C6)
+![RxJS](https://img.shields.io/badge/RxJS-7-B7178C)
 
-## Development server
+Angular frontend for a real-time ticketing platform. Customers buy tickets,
+vendors release them, and admins tune the system, all with **live ticket
+counts streamed over WebSockets**.
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+Backend: [Ticketing-Serverside](https://github.com/zaidnilawfer/Ticketing-Serverside) (Spring Boot)
 
-## Code scaffolding
+## Features
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+- **Ticket portal** (`/ticket-portal`): browse events, buy tickets and watch
+  stock update live
+- **Vendor portal** (`/vendor-portal`): release ticket batches and see the pool
+  fill in real time
+- **Admin portal** (`/admin`): view and adjust pool capacity, thread pool
+  size and batch size
+- **Login modal** for customers and vendors
+- RxJS `webSocket` subject for the live `/ws/tickets` stream, plus a shared
+  state service for the ticket count
 
-## Build
+## Tech stack
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+Angular 15 · TypeScript · RxJS · SCSS · nginx · Docker · GitHub Actions
 
-## Running unit tests
+## Getting started
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+### Development
 
-## Running end-to-end tests
+```bash
+npm install
+npm start
+```
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+Open `http://localhost:4200`. The dev build talks to the backend on
+`http://localhost:8080` (see `src/environments/environment.ts`).
 
-## Further help
+### Production build
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+```bash
+npx ng build --configuration production
+```
+
+Production builds use relative URLs (`/api`, `/ws`), so the app works
+behind any reverse proxy.
+
+### Docker
+
+```bash
+docker build -t ticketing-client .
+```
+
+The image serves the app with nginx and proxies `/api` and `/ws` to a
+backend container named `api`.
+
+## Project structure
+
+```
+src/app/
+├── components/      # Login modal
+├── pages/
+│   ├── landing-page/
+│   ├── ticket-portal/
+│   ├── vendor-portal/
+│   └── admin-portal/
+└── services/        # Shared ticket state, login modal service
+```
+
+## Roadmap
+
+- [x] Environment-based API configuration
+- [x] Docker image with nginx and CI
+- [ ] JWT auth with an HTTP interceptor and route guards
+- [ ] Typed API service layer instead of HTTP calls inside components
+- [ ] Unit tests for services and components
+- [ ] Upgrade to Angular 18 with standalone components
+- [ ] Live demo deployment
