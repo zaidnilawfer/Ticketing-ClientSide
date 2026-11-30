@@ -1,3 +1,4 @@
+import { environment } from '../../../environments/environment';
 import { Component, OnInit } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 
@@ -41,7 +42,7 @@ export class AdminPortalComponent implements OnInit {
   loadStats() {
     const settings = ['batchSize', 'poolCapacity', 'threadPoolSize'];
     settings.forEach(setting => {
-      this.http.get<number>(`http://localhost:8080/api/config/get?key=${this.getConfigKey(setting)}`)
+      this.http.get<number>(`${environment.apiUrl}/config/get?key=${this.getConfigKey(setting)}`)
         .subscribe({
           next: (value) => {
             this.stats[setting as keyof typeof this.stats] = value;
@@ -56,7 +57,7 @@ export class AdminPortalComponent implements OnInit {
   updateStat(key: string) {
     const value = this.updateValues[key as keyof typeof this.updateValues];
     
-    this.http.post<any>(`http://localhost:8080/api/config/update?key=${this.getConfigKey(key)}&value=${value}`, null)
+    this.http.post<any>(`${environment.apiUrl}/config/update?key=${this.getConfigKey(key)}&value=${value}`, null)
       .subscribe({
         next: (response) => {
           if (response === null || response === undefined) {

@@ -1,3 +1,4 @@
+import { environment } from '../../../environments/environment';
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { webSocket, WebSocketSubject } from 'rxjs/webSocket';
 import { HttpClient } from '@angular/common/http';
@@ -45,7 +46,7 @@ export class VendorPortalComponent implements OnInit, OnDestroy {
     if (this.destroyed) return;
 
     this.socket$ = webSocket({
-      url: 'ws://localhost:8080/ws/tickets',
+      url: environment.wsUrl,
       openObserver: {
         next: () => {
           console.log('WebSocket connected');
@@ -112,7 +113,7 @@ export class VendorPortalComponent implements OnInit, OnDestroy {
     if (this.tickets <= 0) return;
     
     const vendorId = 1; // Replace with actual vendor ID if dynamic
-    const url = `http://localhost:8080/api/vendors/${vendorId}/${this.tickets}/tickets`;
+    const url = `${environment.apiUrl}/vendors/${vendorId}/${this.tickets}/tickets`;
     
     this.http.post(url, this.ticketDetails).subscribe(
       (response: any) => {

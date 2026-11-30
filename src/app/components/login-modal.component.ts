@@ -1,3 +1,4 @@
+import { environment } from '../../environments/environment';
 import { Component, EventEmitter, Output, OnInit } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
@@ -63,8 +64,8 @@ export class LoginModalComponent implements OnInit {
     formData.append('password', password);
 
     const apiUrl = this.portalType === 'ticket' 
-      ? 'http://localhost:8080/api/customers/login'
-      : 'http://localhost:8080/api/vendors/login';
+      ? `${environment.apiUrl}/customers/login`
+      : `${environment.apiUrl}/vendors/login`;
 
     this.http.post<any>(apiUrl, formData)
       .subscribe({

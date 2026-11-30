@@ -1,3 +1,4 @@
+import { environment } from '../../../environments/environment';
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { webSocket, WebSocketSubject } from 'rxjs/webSocket';
@@ -72,7 +73,7 @@ export class TicketPortalComponent implements OnInit, OnDestroy {
     if (this.destroyed) return;
 
     this.socket$ = webSocket({
-      url: 'ws://localhost:8080/ws/tickets',
+      url: environment.wsUrl,
       openObserver: {
         next: () => {
           console.log('WebSocket connected');
@@ -150,7 +151,7 @@ export class TicketPortalComponent implements OnInit, OnDestroy {
 
     const eventName = this.movie.title.replace(/\s+/g, '_'); // Replace spaces with underscores
     const customerId = 1; // Assuming customer ID is 1, adjust as needed
-    const apiUrl = `http://localhost:8080/api/customers/${customerId}/${this.ticketCount}/purchase-async?eventName=${eventName}`;
+    const apiUrl = `${environment.apiUrl}/customers/${customerId}/${this.ticketCount}/purchase-async?eventName=${eventName}`;
 
     this.http.post(apiUrl, {}).subscribe({
       next: (response) => {
@@ -169,7 +170,7 @@ export class TicketPortalComponent implements OnInit, OnDestroy {
 
   viewPurchasedTickets() {
     this.ticketsLoadError = '';
-    const apiUrl = 'http://localhost:8080/api/customers/customer/1';
+    const apiUrl = `${environment.apiUrl}/customers/customer/1`;
     this.http.get<PurchasedTicket[]>(apiUrl)
       .subscribe({
         next: (tickets) => {
